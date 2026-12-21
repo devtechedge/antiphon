@@ -1,0 +1,376 @@
+{
+  "generatedBy": "scripts/blender/build_antiphon.py",
+  "seed": 1717,
+  "blenderVersion": "5.3.1",
+  "buildSeconds": 8.23,
+  "blendBytes": 2301625,
+  "totalGlbBytes": 22395180,
+  "totalGlbMB": 21.358,
+  "totalTriangles": 279434,
+  "textureBytes": 34222112,
+  "textureMB": 32.637,
+  "textureReport": {
+    "barnacle": {
+      "size": 512,
+      "normal_size": 512,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 375413,
+        "normal": 617856,
+        "orm": 213690
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "basalt_wet": {
+      "size": 1024,
+      "normal_size": 1024,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 1022038,
+        "normal": 2949416,
+        "orm": 270854
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "brass_aged": {
+      "size": 1024,
+      "normal_size": 1024,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 1673352,
+        "normal": 1200005,
+        "orm": 521135
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "copper_tonitrus": {
+      "size": 1024,
+      "normal_size": 1024,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 824615,
+        "normal": 1965009,
+        "orm": 204082
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "copper_verdigris": {
+      "size": 1024,
+      "normal_size": 512,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 2122644,
+        "normal": 662059,
+        "orm": 678529
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "ebony": {
+      "size": 512,
+      "normal_size": 512,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 210699,
+        "normal": 504152,
+        "orm": 405735
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "glass_vitrum": {
+      "size": 1024,
+      "normal_size": 512,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 769478,
+        "normal": 222949,
+        "orm": 310467
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "ivory": {
+      "size": 512,
+      "normal_size": 512,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 180601,
+        "normal": 158862,
+        "orm": 185256
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "kelp": {
+      "size": 512,
+      "normal_size": 512,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 194196,
+        "normal": 326907,
+        "orm": 82411
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "leather": {
+      "size": 512,
+      "normal_size": 512,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 200197,
+        "normal": 301602,
+        "orm": 142652
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "limestone": {
+      "size": 1024,
+      "normal_size": 1024,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 542753,
+        "normal": 1630895,
+        "orm": 49734
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "oak_black": {
+      "size": 1024,
+      "normal_size": 1024,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 861815,
+        "normal": 2841402,
+        "orm": 468012
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "oak_polished": {
+      "size": 512,
+      "normal_size": 512,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 352555,
+        "normal": 507793,
+        "orm": 419691
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "parchment": {
+      "size": 512,
+      "normal_size": 512,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 278429,
+        "normal": 253401,
+        "orm": 143516
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "rope": {
+      "size": 512,
+      "normal_size": 512,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 486592,
+        "normal": 698227,
+        "orm": 379602
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "steel_dark": {
+      "size": 512,
+      "normal_size": 512,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 136946,
+        "normal": 145941,
+        "orm": 305163
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "tin_unda": {
+      "size": 1024,
+      "normal_size": 1024,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 1338693,
+        "normal": 1125070,
+        "orm": 237649
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "tin_vox": {
+      "size": 512,
+      "normal_size": 512,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 141831,
+        "normal": 508789,
+        "orm": 211766
+      },
+      "seconds": {},
+      "reused": true
+    },
+    "wax": {
+      "size": 512,
+      "normal_size": 512,
+      "orm_size": 512,
+      "bytes": {
+        "basecolor": 242243,
+        "normal": 210713,
+        "orm": 206030
+      },
+      "seconds": {},
+      "reused": true
+    }
+  },
+  "exports": {
+    "cavern": {
+      "name": "cavern",
+      "seconds": 1.4912831783294678,
+      "bytes": 7960852,
+      "sanitize": {
+        "originalGenerator": "Khronos glTF Blender I/O v5.3.43",
+        "generator": "ANTIPHON procedural asset pipeline",
+        "forbiddenHits": 0,
+        "bytesIn": 7960848,
+        "bytesOut": 7960852,
+        "path": "C:\\Users\\Devayan Mandal\\Documents\\GitHub\\antiphon\\public\\assets\\cavern.glb"
+      }
+    },
+    "organ": {
+      "name": "organ",
+      "seconds": 2.989330530166626,
+      "bytes": 7641720,
+      "sanitize": {
+        "originalGenerator": "Khronos glTF Blender I/O v5.3.43",
+        "generator": "ANTIPHON procedural asset pipeline",
+        "forbiddenHits": 0,
+        "bytesIn": 7641716,
+        "bytesOut": 7641720,
+        "path": "C:\\Users\\Devayan Mandal\\Documents\\GitHub\\antiphon\\public\\assets\\organ.glb"
+      }
+    },
+    "tideworks": {
+      "name": "tideworks",
+      "seconds": 1.5513503551483154,
+      "bytes": 3050552,
+      "sanitize": {
+        "originalGenerator": "Khronos glTF Blender I/O v5.3.43",
+        "generator": "ANTIPHON procedural asset pipeline",
+        "forbiddenHits": 0,
+        "bytesIn": 3050552,
+        "bytesOut": 3050552,
+        "path": "C:\\Users\\Devayan Mandal\\Documents\\GitHub\\antiphon\\public\\assets\\tideworks.glb"
+      }
+    },
+    "props": {
+      "name": "props",
+      "seconds": 1.4352998733520508,
+      "bytes": 3742056,
+      "sanitize": {
+        "originalGenerator": "Khronos glTF Blender I/O v5.3.43",
+        "generator": "ANTIPHON procedural asset pipeline",
+        "forbiddenHits": 0,
+        "bytesIn": 3742056,
+        "bytesOut": 3742056,
+        "path": "C:\\Users\\Devayan Mandal\\Documents\\GitHub\\antiphon\\public\\assets\\props.glb"
+      }
+    }
+  },
+  "files": {
+    "organ": {
+      "bytes": 7641720,
+      "triangles": 100360,
+      "nodes": 39,
+      "materials": [
+        "MAT_Oak_Black",
+        "MAT_Brass_Aged",
+        "MAT_Barnacle",
+        "MAT_Steel_Dark",
+        "MAT_Ivory",
+        "MAT_Ebony",
+        "MAT_Oak_Polished",
+        "MAT_Leather",
+        "MAT_Parchment",
+        "MAT_Copper_Tonitrus",
+        "MAT_Tin_Unda",
+        "MAT_Glass_Vitrum",
+        "MAT_Tin_Vox"
+      ],
+      "extensionsUsed": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_specular",
+        "EXT_texture_webp"
+      ]
+    },
+    "tideworks": {
+      "bytes": 3050552,
+      "triangles": 7760,
+      "nodes": 10,
+      "materials": [
+        "MAT_Oak_Black",
+        "MAT_Leather",
+        "MAT_Oak_Polished",
+        "MAT_Steel_Dark",
+        "MAT_Brass_Aged",
+        "MAT_Ebony",
+        "MAT_Copper_Verdigris"
+      ],
+      "extensionsUsed": [
+        "KHR_materials_clearcoat",
+        "EXT_texture_webp"
+      ]
+    },
+    "props": {
+      "bytes": 3742056,
+      "triangles": 36188,
+      "nodes": 11,
+      "materials": [
+        "MAT_Wax",
+        "MAT_Flame",
+        "MAT_Ebony",
+        "MAT_Brass_Aged",
+        "MAT_Oak_Black",
+        "MAT_Steel_Dark",
+        "MAT_Rope",
+        "MAT_Kelp"
+      ],
+      "extensionsUsed": [
+        "KHR_materials_emissive_strength",
+        "KHR_materials_specular",
+        "EXT_texture_webp"
+      ]
+    },
+    "cavern": {
+      "bytes": 7960852,
+      "triangles": 135126,
+      "nodes": 2,
+      "materials": [
+        "MAT_Basalt_Wet",
+        "MAT_Limestone",
+        "MAT_Steel_Dark",
+        "MAT_Barnacle"
+      ],
+      "extensionsUsed": [
+        "EXT_texture_webp"
+      ]
+    }
+  }
+}
