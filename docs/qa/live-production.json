@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-21T16:36:59.204Z",
+  "generatedAt": "2026-12-21T17:32:29.778Z",
   "url": "https://antiphon-psi.vercel.app/?quality=high",
   "httpStatus": 200,
   "title": "ANTIPHON: The Drowned Organ",
-  "readyWallMs": 11408,
-  "firstFrameMs": 11284,
-  "frame": 93,
-  "fps": 54.45,
+  "readyWallMs": 5122,
+  "firstFrameMs": 5077,
+  "frame": 124,
+  "fps": 59.9,
   "drawCalls": 365,
   "triangles": 572430,
   "state": "idle",
   "quality": "high",
   "canvas": {
-    "mean": 45.14,
-    "stddev": 43.94
+    "mean": 44.83,
+    "stddev": 43.06
   },
   "consoleErrors": [],
   "pageErrors": [],

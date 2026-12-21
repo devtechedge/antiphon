@@ -36,7 +36,7 @@ GitHub Actions runs the same scripts on Node 22.
 | Blender build | `& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup --python-exit-code 1 --python scripts\blender\build_antiphon.py -- --reuse-textures` | `ANTIPHON_BUILD_OK`, 8.23 s |
 | Cycles references | `& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup --python-exit-code 1 --python scripts\blender\render_antiphon.py -- --samples 96 --width 1920 --height 1080 --out-dir blender/renders` | 3 files rendered (136.16 s / 129.43 s / 335.64 s) |
 | Live production | `Invoke-WebRequest -UseBasicParsing https://antiphon-psi.vercel.app` | HTTP 200, title `ANTIPHON: The Drowned Organ` |
-| Live browser check | Playwright against `https://antiphon-psi.vercel.app/?quality=high` | HTTP 200, first frame 11,284 ms, 54.45 fps, 365 calls, 572,430 tris, zero errors or outside requests; evidence in `docs/qa/live-production.json` |
+| Live browser check | Playwright against `https://antiphon-psi.vercel.app/?quality=high` | HTTP 200, first frame 5,077 ms, 59.9 fps, 365 calls, 572,430 tris, zero errors or outside requests; evidence in `docs/qa/live-production.json` |
 | Dependency audit | `npm audit --omit=dev` | `found 0 vulnerabilities` |
 
 Logs from the final local run are in `docs/qa/`:
@@ -253,24 +253,27 @@ The visual decisions, defects and fixes are logged with measurements in
 - Repository: https://github.com/devtechedge/antiphon
 - Live production: https://antiphon-psi.vercel.app (HTTP 200 verified on
   2026-12-21; security headers present).
-- Live browser check (`docs/qa/live-production.json`, 2026-12-21T16:36:59Z):
-  HTTP 200, title `ANTIPHON: The Drowned Organ`, first frame 11,284 ms,
-  54.45 fps, 365 draw calls, 572,430 triangles, canvas mean 45.14 / stddev 43.94,
+- Live browser check (`docs/qa/live-production.json`, 2026-12-21T17:32:29Z):
+  HTTP 200, title `ANTIPHON: The Drowned Organ`, first frame 5,077 ms,
+  59.9 fps, 365 draw calls, 572,430 triangles, canvas mean 44.83 / stddev 43.06,
   zero console errors, zero page errors, zero failed requests, zero outside
   requests.
 - Vercel project `devtechedge1/antiphon`; `ssoProtection` cleared,
   `gitProviderOptions.createDeployments` enabled, Node 22.x set.
   The production alias `antiphon-psi.vercel.app` was confirmed to serve the
-  final hashed assets `index-CEqST9gT.js` and `index-FScohSgu.css`.
+  final hashed assets `index-oo2E9jaE.js` and `index-U8EcnJPD.css`, plus
+  `/theme-boot.js`, `/robots.txt`, `/sitemap.xml` and the byte-identical
+  `/og-image.png` (455,574 bytes, SHA-256
+  `6de77cae0f3624b051552aadcf8103596550bca55c91b08391f08758e41305e7`).
 - CI: `.github/workflows/ci.yml` (GitHub Actions, Node 22, npm ci, manifest,
   typecheck, unit, build, build:aa3d, Playwright software-WebGL smoke).
   Runs on `main` completed **success**: `50847369208` on
   `2e46618ea57092c73a97964de580f2bac4c1902a` (2m02s), `50848185605` on
   `8121c71962c0789c486c6cea2ff922b42e0bc652` (2m55s), and final
-  `50849803071` on `1b199840bc40773d76dc8b1033f1504fbe114c73` (2m52s).
+  `50858290772` on `f4525cb3708129fc067ceebdfd8631f3b5089351` (2m52s).
   Every step passed, including the software-WebGL Playwright smoke.
 - Vercel production read-back after the final deployment: target
-  `antiphon-akix3uz1l-devtechedge1.vercel.app` is READY, aliases include
+  `antiphon-i4ymwt7gz-devtechedge1.vercel.app` is READY, aliases include
   `antiphon-psi.vercel.app`, the deployment metadata reports commit
-  `1b199840bc40773d76dc8b1033f1504fbe114c73`, `ssoProtection` is null,
+  `f4525cb3708129fc067ceebdfd8631f3b5089351`, `ssoProtection` is null,
   `gitProviderOptions.createDeployments` is `enabled`, and Node is `22.x`.
