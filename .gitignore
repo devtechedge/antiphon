@@ -12,5 +12,8 @@ blob-report/
 .DS_Store
 Thumbs.db
 scripts/_tmp/
+__pycache__/
+*.pyc
+scripts/blender/_probe_out/
 blender/textures/
 blender/renders/_preview/
