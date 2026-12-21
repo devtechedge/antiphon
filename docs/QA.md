@@ -37,6 +37,7 @@ GitHub Actions runs the same scripts on Node 22.
 | Cycles references | `& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup --python-exit-code 1 --python scripts\blender\render_antiphon.py -- --samples 96 --width 1920 --height 1080 --out-dir blender/renders` | 3 files rendered (136.16 s / 129.43 s / 335.64 s) |
 | Live production | `Invoke-WebRequest -UseBasicParsing https://antiphon-psi.vercel.app` | HTTP 200, title `ANTIPHON: The Drowned Organ` |
 | Live browser check | Playwright against `https://antiphon-psi.vercel.app/?quality=high` | HTTP 200, first frame 11,284 ms, 54.45 fps, 365 calls, 572,430 tris, zero errors or outside requests; evidence in `docs/qa/live-production.json` |
+| Dependency audit | `npm audit --omit=dev` | `found 0 vulnerabilities` |
 
 Logs from the final local run are in `docs/qa/`:
 `typecheck.log`, `unit.log`, `build.log`, `build-aa3d.log`,
@@ -257,6 +258,13 @@ The visual decisions, defects and fixes are logged with measurements in
   final hashed assets `index-CEqST9gT.js` and `index-FScohSgu.css`.
 - CI: `.github/workflows/ci.yml` (GitHub Actions, Node 22, npm ci, manifest,
   typecheck, unit, build, build:aa3d, Playwright software-WebGL smoke).
-  Run `50847369208` on `main` (commit
-  `2e46618ea57092c73a97964de580f2bac4c1902a`) completed **success** in 2m02s:
-  every step passed, including the software-WebGL Playwright smoke.
+  Runs on `main` completed **success**: `50847369208` on
+  `2e46618ea57092c73a97964de580f2bac4c1902a` (2m02s), `50848185605` on
+  `8121c71962c0789c486c6cea2ff922b42e0bc652` (2m55s), and final
+  `50849803071` on `1b199840bc40773d76dc8b1033f1504fbe114c73` (2m52s).
+  Every step passed, including the software-WebGL Playwright smoke.
+- Vercel production read-back after the final deployment: target
+  `antiphon-akix3uz1l-devtechedge1.vercel.app` is READY, aliases include
+  `antiphon-psi.vercel.app`, the deployment metadata reports commit
+  `1b199840bc40773d76dc8b1033f1504fbe114c73`, `ssoProtection` is null,
+  `gitProviderOptions.createDeployments` is `enabled`, and Node is `22.x`.
