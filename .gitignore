@@ -17,3 +17,5 @@ __pycache__/
 scripts/blender/_probe_out/
 blender/textures/
 blender/renders/_preview/
+
+.vercel
