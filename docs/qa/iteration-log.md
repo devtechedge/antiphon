@@ -64,8 +64,9 @@ Fixes: camera dock moved to a second row at `top: 82px`, hint moved to `top: 128
 ## 07 - End-to-end failures and fixes
 
 - First full e2e run: 5 passed, 1 failed. The sluice test set `input.value` and dispatched `change`; React's value tracker ignored it, so `__SCENE_STATE__.sluice` stayed 0. This was a test-harness fault, not an app fault; fixed the test to use the native `HTMLInputElement.prototype.value` setter before dispatching input/change. The test then passed in 13.1 s.
-- Final full e2e run: **6 passed (53.4 s)** on hardware Chrome.
-- CI software WebGL run: a single `smoke.spec.ts` at 1280x720, `?quality=low` passed in **2.7 min** on Chromium SwiftShader. The full 6-test suite and the high-quality AA gate are intentionally not run on software WebGL in CI because a single high-quality software load alone took 3.6 min.
+- Added a seventh e2e case that stubs `HTMLCanvasElement.prototype.getContext` for WebGL/WebGL2 and verifies the honest "WebGL2 is not available" error screen, plus a mute-toggle assertion in the keyboard test.
+- Final full e2e run: **7 passed (29.0 s)** on hardware Chrome.
+- CI software WebGL run: a single `smoke.spec.ts` at 1280x720, `?quality=low` passed in **2.7 min** on Chromium SwiftShader. The full 7-test suite and the high-quality AA gate are intentionally not run on software WebGL in CI because a single high-quality software load alone took 3.6 min.
 
 ## 08 - Social preview
 

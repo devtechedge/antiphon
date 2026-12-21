@@ -30,7 +30,7 @@ GitHub Actions runs the same scripts on Node 22.
 | Manifest | `& 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' scripts/validate-manifest.mjs` | exit 0, **PASS** |
 | Production build | `& 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' run --bun build` | exit 0, Vite 7.3.8, 76 modules |
 | AA delivery build | `& 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' run --bun build:aa3d` | exit 0 |
-| Full Playwright e2e | `& 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' node_modules/@playwright/test/cli.js test tests/e2e/antiphon.spec.ts` | exit 0, **6 passed (53.4 s)** |
+| Full Playwright e2e | `& 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' node_modules/@playwright/test/cli.js test tests/e2e/antiphon.spec.ts` | exit 0, **7 passed (29.0 s)** |
 | CI software smoke | `$env:PW_SOFTWARE='1'; & 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' node_modules/@playwright/test/cli.js test tests/e2e/smoke.spec.ts` | exit 0, **1 passed (2.7 m)** |
 | AA local gate | `& 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' scripts/aa3d-gate.mjs` | exit 0, **PASSED (local approximation)** |
 | Blender build | `& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup --python-exit-code 1 --python scripts\blender\build_antiphon.py -- --reuse-textures` | `ANTIPHON_BUILD_OK`, 8.23 s |
@@ -76,31 +76,34 @@ Representative measured simulation facts from the suites:
   enters Great Swell, `swellsCompleted=1`; 720 further steps end it with the
   count still 1.
 
-## 4. Browser end-to-end: 6 passed (53.4 s)
+## 4. Browser end-to-end: 7 passed (29.0 s)
 
 Commands and environment: full suite with Google Chrome 159 on hardware WebGL2
 (Adreno X1-45).
 
 1. `loads live, renders a nonblank organ and makes zero errors or outside requests`
-   (13.5 s): title/subtitle, loading overlay gone, state ready, canvas nonblank,
+   (5.4 s): title/subtitle, loading overlay gone, state ready, canvas nonblank,
    zero console/page/request/outside errors, screenshot `docs/screenshots/01-nave-hero.png`.
 2. `manual keyboard sustains notes, unlocks audio, and every stop changes audible state`
-   (4.7 s): audio locked before gesture; `Z` holds C3; key mesh gets `is-sounding`;
-   audio unlocks; Vitrum and Tonitrus join `activeStops`; Vox leaves.
+   (3.0 s): audio locked before gesture; `Z` holds C3; key mesh gets `is-sounding`;
+   audio unlocks; Vitrum and Tonitrus join `activeStops`; Vox leaves; mute toggles on and off.
 3. `sluice raises the tide, DROWNED engages, and holding Sump recovers it`
-   (5.8 s): real range input sets sluice, tide reaches DROWNED, slider disabled and
+   (2.9 s): real range input sets sluice, tide reaches DROWNED, slider disabled and
    sluice forced to 0, holding Sump clears DROWNED below 86%, screenshot
    `docs/screenshots/05-drowned.png`.
-4. `the 48-second Antiphon reaches the Great Swell and returns cleanly` (6.1 s):
+4. `the 48-second Antiphon reaches the Great Swell and returns cleanly` (3.1 s):
    Antiphon button starts the score, 48.3 s enters Great Swell with
    `swellsCompleted=1`, a further 6.2 s ends it and the count stays 1;
    screenshot `docs/screenshots/06-great-swell.png`.
 5. `four camera presets move the view and all four hotspots open real placards`
-   (13.7 s): Nave/Console/Crown/Tide Crypt presets switch, all four placards open
+   (10.1 s): Nave/Console/Crown/Tide Crypt presets switch, all four placards open
    and close via Close button or Escape; screenshots `02-console.png`,
    `03-crown.png`, `04-tide-crypt.png`.
-6. `mobile 390x844 > keeps every console reachable in tabs with no horizontal overflow`
-   (8.1 s): document and body scrollWidth fit 390 px; Keys sheet plays C4; Stops &
+6. `shows an honest error screen when WebGL2 is unavailable` (0.42 s): `getContext`
+   for WebGL/WebGL2 is stubbed to null before load; the error screen appears with
+   "WebGL2 is not available".
+7. `mobile 390x844 > keeps every console reachable in tabs with no horizontal overflow`
+   (3.3 s): document and body scrollWidth fit 390 px; Keys sheet plays C4; Stops &
    Tide sheet shows all four stops, sluice, Bellows and Sump; Music sheet shows
    Antiphon and Mute; screenshot `docs/screenshots/07-mobile-keys.png`.
 

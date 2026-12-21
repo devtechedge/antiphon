@@ -157,7 +157,7 @@ The static app can be served from any static file server. `?quality=high|medium|
 ## Verification
 
 - **120 unit tests** across 6 files pass (`bun run --bun test`).
-- **6 Playwright end-to-end tests** pass on hardware Chrome 159 / Adreno X1-45 at 1920x1080 and 390x844 (53.4 s).
+- **7 Playwright end-to-end tests** pass on hardware Chrome 159 / Adreno X1-45 at 1920x1080 and 390x844 (29.0 s).
 - **Local AA-3D v2 gate approximation** passes all 18 checks: first frame **8,758 ms**, **526 frames** between 3 s and 13 s (52.6 fps), max rAF gap **724.3 ms**, package **22.858 MiB**, zero errors/outside requests, WebGPU-disabled run renders. Report: `docs/qa/aa3d-local-gate.json`.
 - The local gate is **not the official AA-3D v2 gate** and no official score or pass is claimed.
 - Full commands, measured numbers, screenshots and limitations: [docs/QA.md](docs/QA.md) and [docs/qa/iteration-log.md](docs/qa/iteration-log.md).

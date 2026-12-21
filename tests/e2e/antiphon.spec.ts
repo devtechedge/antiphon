@@ -148,6 +148,12 @@ test('manual keyboard sustains notes, unlocks audio, and every stop changes audi
   await expect.poll(async () => (await readState(page)).activeStops).not.toContain('vox');
   await expect(page.locator('[data-testid="stop-vox"]')).toHaveAttribute('aria-pressed', 'false');
 
+  // Mute is a real toggle in the runtime state.
+  await page.locator('[data-testid="mute-button"]').click();
+  await expect.poll(async () => (await readState(page)).muted).toBe(true);
+  await page.locator('[data-testid="mute-button"]').click();
+  await expect.poll(async () => (await readState(page)).muted).toBe(false);
+
   expectClean(errors);
 });
 
@@ -240,6 +246,19 @@ test('four camera presets move the view and all four hotspots open real placards
   }
 
   expectClean(errors);
+});
+
+test('shows an honest error screen when WebGL2 is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...args: any[]) {
+      if (type === 'webgl2' || type === 'webgl' || type === 'experimental-webgl') return null;
+      return (original as any).apply(this, [type, ...args]);
+    } as any;
+  });
+  await page.goto('/?quality=high&qa=1', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('[data-testid="error-screen"]')).toBeVisible();
+  await expect(page.locator('[data-testid="error-screen"]')).toContainText('WebGL2 is not available');
 });
 
 test.describe('mobile 390x844', () => {
