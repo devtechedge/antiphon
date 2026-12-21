@@ -36,6 +36,7 @@ GitHub Actions runs the same scripts on Node 22.
 | Blender build | `& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup --python-exit-code 1 --python scripts\blender\build_antiphon.py -- --reuse-textures` | `ANTIPHON_BUILD_OK`, 8.23 s |
 | Cycles references | `& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup --python-exit-code 1 --python scripts\blender\render_antiphon.py -- --samples 96 --width 1920 --height 1080 --out-dir blender/renders` | 3 files rendered (136.16 s / 129.43 s / 335.64 s) |
 | Live production | `Invoke-WebRequest -UseBasicParsing https://antiphon-psi.vercel.app` | HTTP 200, title `ANTIPHON: The Drowned Organ` |
+| Live browser check | Playwright against `https://antiphon-psi.vercel.app/?quality=high` | HTTP 200, first frame 11,284 ms, 54.45 fps, 365 calls, 572,430 tris, zero errors or outside requests; evidence in `docs/qa/live-production.json` |
 
 Logs from the final local run are in `docs/qa/`:
 `typecheck.log`, `unit.log`, `build.log`, `build-aa3d.log`,
@@ -198,6 +199,7 @@ against the production build and inspected with the image reader:
 - `05-drowned.png`: DROWNED state at 95% tide with the recovery hint.
 - `06-great-swell.png`: Great Swell with all ranks glowing and the final chord held.
 - `07-mobile-keys.png` (390x844): mobile title, camera row, tabs and Keys sheet.
+- `08-live-production.png`: first frame captured from the live Vercel production URL.
 - `social-preview.png` (1280x640, 457,555 bytes): social card, byte-identical to
   `public/og-image.png`.
 
@@ -241,7 +243,17 @@ The visual decisions, defects and fixes are logged with measurements in
 - Repository: https://github.com/devtechedge/antiphon
 - Live production: https://antiphon-psi.vercel.app (HTTP 200 verified on
   2026-12-21; security headers present).
+- Live browser check (`docs/qa/live-production.json`, 2026-12-21T16:36:59Z):
+  HTTP 200, title `ANTIPHON: The Drowned Organ`, first frame 11,284 ms,
+  54.45 fps, 365 draw calls, 572,430 triangles, canvas mean 45.14 / stddev 43.94,
+  zero console errors, zero page errors, zero failed requests, zero outside
+  requests.
 - Vercel project `devtechedge1/antiphon`; `ssoProtection` cleared,
   `gitProviderOptions.createDeployments` enabled, Node 22.x set.
+  The production alias `antiphon-psi.vercel.app` was confirmed to serve the
+  final hashed assets `index-CEqST9gT.js` and `index-FScohSgu.css`.
 - CI: `.github/workflows/ci.yml` (GitHub Actions, Node 22, npm ci, manifest,
   typecheck, unit, build, build:aa3d, Playwright software-WebGL smoke).
+  Run `50847369208` on `main` (commit
+  `2e46618ea57092c73a97964de580f2bac4c1902a`) completed **success** in 2m02s:
+  every step passed, including the software-WebGL Playwright smoke.
