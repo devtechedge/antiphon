@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SHOTS = path.join(process.cwd(), 'docs', 'screenshots');
-const BASE_URL = 'http://127.0.0.1:4173';
+const BASE_URL = 'http://localhost:4173';
 
 interface ErrorCollector {
   consoleErrors: string[];
@@ -261,11 +261,34 @@ test('shows an honest error screen when WebGL2 is unavailable', async ({ page })
   await expect(page.locator('[data-testid="error-screen"]')).toContainText('WebGL2 is not available');
 });
 
+test('theme toggle switches to light and persists across reload', async ({ page }) => {
+  const errors = await boot(page);
+  expect(await page.evaluate(() => document.documentElement.getAttribute('data-theme'))).toBe('dark');
+
+  await page.locator('[data-testid="theme-toggle"]').click();
+  expect(await page.evaluate(() => document.documentElement.getAttribute('data-theme'))).toBe('light');
+  await expect(page.locator('[data-testid="theme-toggle"]')).toHaveAttribute('aria-label', 'Switch to dark mode');
+  expect(await page.evaluate(() => window.localStorage.getItem('antiphon-theme'))).toBe('light');
+  expect(await page.evaluate(() => document.querySelector('meta[name="theme-color"]')?.getAttribute('content'))).toBe('#dfe5ec');
+  await screenshot(page, '09-light-theme.png');
+
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  // The blocking same-origin boot script applies the stored theme before first paint.
+  expect(await page.evaluate(() => document.documentElement.getAttribute('data-theme'))).toBe('light');
+  await page.waitForFunction(() => (window as any).__SCENE_STATE__?.ready === true, null, { timeout: 45_000 });
+
+  await page.locator('[data-testid="theme-toggle"]').click();
+  expect(await page.evaluate(() => document.documentElement.getAttribute('data-theme'))).toBe('dark');
+  expect(await page.evaluate(() => document.querySelector('meta[name="theme-color"]')?.getAttribute('content'))).toBe('#07131a');
+  expectClean(errors);
+});
+
 test.describe('mobile 390x844', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
   test('keeps every console reachable in tabs with no horizontal overflow', async ({ page }) => {
     const errors = await boot(page, '?quality=low&qa=1');
+    await expect(page.locator('[data-testid="theme-toggle"]')).toBeVisible();
 
     const overflow = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,

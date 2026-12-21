@@ -18,7 +18,7 @@ export default defineConfig({
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL: 'http://localhost:4173',
     viewport: softwareGl ? { width: 1280, height: 720 } : { width: 1920, height: 1080 },
     channel: useChromeChannel ? 'chrome' : undefined,
     trace: 'retain-on-failure',
@@ -30,7 +30,7 @@ export default defineConfig({
   },
   webServer: {
     command: serverCommand,
-    url: 'http://127.0.0.1:4173',
+    url: 'http://localhost:4173',
     reuseExistingServer: true,
     timeout: 120_000,
     stdout: 'ignore',

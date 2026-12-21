@@ -59,8 +59,8 @@ const server = http.createServer((req, res) => {
   }
 });
 
-server.listen(port, '127.0.0.1', () => {
-  console.log(`[serve-dist] http://127.0.0.1:${port} -> ${root}`);
+server.listen(port, () => {
+  console.log(`[serve-dist] http://localhost:${port} -> ${root}`);
 });
 
 for (const signal of ['SIGINT', 'SIGTERM']) {
