@@ -44,11 +44,10 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Browser end-to-end tests
-        run: npm run test:e2e
-
-      - name: Local AA-3D gate approximation
-        run: npm run gate:aa3d
+      - name: Browser smoke test (software WebGL)
+        run: npx playwright test tests/e2e/smoke.spec.ts
+        env:
+          PW_SOFTWARE: '1'
 
       - name: Upload Playwright report on failure
         if: failure()

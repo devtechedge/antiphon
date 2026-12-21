@@ -29,6 +29,18 @@ const MIME = {
 };
 const BANNED_NAMES = ['Blender', 'bpy', 'Cycles', 'SubQ', 'DeepSeek', 'OpenAI', 'Anthropic', 'GPT-', 'Gemini', 'Claude', 'Grok'];
 
+async function launchBrowser() {
+  const args = ['--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'];
+  if (process.platform === 'win32' && process.env.PW_SOFTWARE !== '1') {
+    try {
+      return await chromium.launch({ headless: true, channel: 'chrome', args });
+    } catch {
+      // fall through to bundled Chromium
+    }
+  }
+  return chromium.launch({ headless: true, args });
+}
+
 function walk(dir, base = dir) {
   const out = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -253,10 +265,7 @@ async function main() {
   let browser;
   let report;
   try {
-    browser = await chromium.launch({
-      headless: true,
-      args: ['--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'],
-    });
+    browser = await launchBrowser();
     const browserVersion = browser.version();
     const pass = await runBrowserPass(browser, baseUrl, { webgpuDisabled: false, shortRun: false });
     const { firstState, state3, state13, canvas3, canvas13 } = pass;

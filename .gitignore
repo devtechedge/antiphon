@@ -12,3 +12,5 @@ blob-report/
 .DS_Store
 Thumbs.db
 scripts/_tmp/
+blender/textures/
+blender/renders/_preview/
