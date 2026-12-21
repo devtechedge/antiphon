@@ -83,3 +83,28 @@ Final run on 2026-12-21 with Google Chrome 159.0.8154.113 (hardware Adreno X1-45
 - Zero page errors, console errors, failed requests or outside requests.
 - WebGPU-disabled run rendered (mean 45.11, stddev 43.97) with zero errors.
 - All checks passed. This is a local approximation of the published rules, **not the official AA-3D v2 gate**, and no official score is claimed.
+
+## 10 - Phase A and Phase B presentation audit
+
+Audit of the live repository against `github-repo-presentation` Revision 15:
+
+- Phase A already present: public repo, MIT licence at root, branded SVG favicon, 335-character About description, homepage set to the production alias, 12 topics, README with Live Demo badge/URL, five screenshots, honest client-side status note, release `v1.0.0`, Vercel production alias READY and returning HTTP 200, 60 granular commits, no `antiphon-vercel` twin.
+- Phase B already present: lockfiles, root `SECURITY.md`, `ci.yml` running manifest validation, typecheck, unit tests, build, AA delivery build and Playwright smoke on Node 22, CI badge, Dependabot for npm and Actions, CSP/security headers and immutable caching for hashed assets in `vercel.json`, Vercel `ssoProtection: null` and git deployments enabled.
+- Gaps found and fixed in this pass:
+- Added `public/theme-boot.js` (classic same-origin script, runs before paint, reads `localStorage["antiphon-theme"]`, default dark, updates `data-theme` and `theme-color`).
+  - Added top-right `ThemeToggle` (sun in dark mode, moon in light mode, 40 px hit target, 300 ms cross-fade), persisted to `localStorage`, and a complete cool titanium-silver light token override (`#dfe5ec` / `#16242c`). Screenshot `09-light-theme.png` was inspected; the first light-theme capture clipped the `N` of `ANTIPHON` because the title plate was narrower than the 68 px word, so the plate was widened and the test recaptured it.
+  - Added global overlay hover-reveal scrollbars (WebKit + Firefox properties) that stay transparent until the pane is hovered or focused.
+  - Added `public/robots.txt`, `public/sitemap.xml`, and canonical / `og:url` / absolute `og:image` and `twitter:image` URLs pointing at `https://antiphon-psi.vercel.app/`.
+  - Added the explicit Tech Stack table to the README.
+  - Expanded `SECURITY.md` with explicit auth, authorization, XSS, injection, CORS, secrets, payments and dependency-audit positions.
+  - Split typechecking: `tsconfig.json` now covers `src/` only; `tsconfig.test.json` covers `tests/` and the Vite/Vitest/Playwright configs; `npm run typecheck` runs both; `build` and `build:aa3d` use the production config.
+  - Switched Playwright `baseURL` and the local static server to `http://localhost:4173`.
+- Re-run results after the changes:
+  - `bun run --bun typecheck`: exit 0 (both configs).
+  - `bun run --bun test`: 6 files, 120 tests passed.
+  - `bun run --bun build`: exit 0, Vite 7.3.8, 77 modules.
+  - `bun node_modules/@playwright/test/cli.js test tests/e2e/antiphon.spec.ts`: **8 passed (45.2 s)**.
+  - `bun scripts/aa3d-gate.mjs`: **PASSED**, 18/18 checks; first frame 4,470 ms, 598 frames in 3-13 s (59.8 fps), max rAF gap 472.5 ms, 368 draw calls, 572,846 triangles, package 22.866 MiB in 19 files, zero errors/outside requests, WebGPU-disabled run renders.
+  - `npm audit` and `npm audit --omit=dev`: `found 0 vulnerabilities`.
+- Regenerated the social preview from the final hero screenshot (now includes the top-right theme toggle): 1280x640, 455,574 bytes, SHA-256 `6de77cae0f3624b051552aadcf8103596550bca55c91b08391f08758e41305e7`, byte-identical at `docs/screenshots/social-preview.png` and `public/og-image.png`.
+- Live post-deploy verification is recorded in `docs/QA.md` section 10 and `docs/qa/live-production.json`.

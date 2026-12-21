@@ -40,6 +40,7 @@ The loop is: **listen -> play -> flood -> pump clear -> play the Antiphon -> the
 - Trigger the 48-second **Antiphon**, an original four-phrase score that auto-plays the keys, draws the stops and summons the **Great Swell** when wind is at least 50 and tide is 85% or lower.
 - Switch four camera views: Nave, Console, Crown and Tide Crypt.
 - Inspect the console, Vitrum rank, tide turbine and rose oculus for real descriptions of the mechanism.
+- Toggle the dark chapel chrome and the cool titanium-silver light UI from the top-right control; the choice persists locally.
 
 ## Controls
 
@@ -55,6 +56,7 @@ The loop is: **listen -> play -> flood -> pump clear -> play the Antiphon -> the
 | Camera | Nave, Console, Crown, Tide Crypt | Tab, Enter or Space |
 | Inspect details | click a brass `+` marker | Tab to it, Enter or Space |
 | Close a placard | Close button | `Escape` |
+| Light / dark chrome | sun/moon button top-right | Tab to it, Enter or Space |
 | Orbit, zoom, pan | drag; wheel or pinch; right-drag or Shift-drag to pan | pointer only |
 
 At 700 px wide or less the scene stays full-bleed and the controls live in three 44 px bottom tabs: **Keys**, **Stops & Tide** and **Music**.
@@ -97,6 +99,19 @@ clear   at L <= 0.86  -> hysteresis
 | 4 | 36-47 | 4 beats each: D3+A3+D4+F4, A3+D4+F4, D3+A3+D4+F4 | + Tonitrus (D2 pedal) |
 
 `AudioEngine` creates its `AudioContext` only after the first gesture. It uses distinct `PeriodicWave` recipes per rank, 40 ms attack, 250 ms release, a filtered-noise chiff, A4 = 440 Hz, an 8-note polyphony cap and a generated 2.8 s stereo convolution reverb.
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | React 19, strict TypeScript, Vite 7, Zustand |
+| 3D runtime | Three.js 0.186.0 `WebGLRenderer` (WebGL2), custom GLSL water and atmosphere, `GLTFLoader` |
+| 3D authoring | Blender 5.3.1 native, procedural `bpy`/`bmesh`/Geometry Nodes, Cycles CPU bakes, GLB export |
+| Audio | Web Audio API, `PeriodicWave` rank voices, generated convolution reverb, no audio samples |
+| Simulation | Pure TypeScript `WindChest`, `TideHydraulics`, `AntiphonScore`, `OrganState` at fixed 120 Hz |
+| Hosting | Vercel static production at https://antiphon-psi.vercel.app |
+| CI | GitHub Actions on Node 22: manifest validation, typecheck, unit tests, build, AA delivery build, Playwright software-WebGL smoke |
+| Tests | Vitest unit suite, Playwright desktop/mobile suite, local AA-3D rule approximation |
 
 ## Architecture
 
@@ -157,8 +172,8 @@ The static app can be served from any static file server. `?quality=high|medium|
 ## Verification
 
 - **120 unit tests** across 6 files pass (`bun run --bun test`).
-- **7 Playwright end-to-end tests** pass on hardware Chrome 159 / Adreno X1-45 at 1920x1080 and 390x844 (29.0 s).
-- **Local AA-3D v2 gate approximation** passes all 18 checks: first frame **8,758 ms**, **526 frames** between 3 s and 13 s (52.6 fps), max rAF gap **724.3 ms**, package **22.858 MiB**, zero errors/outside requests, WebGPU-disabled run renders. Report: `docs/qa/aa3d-local-gate.json`.
+- **8 Playwright end-to-end tests** pass on hardware Chrome 159 / Adreno X1-45 at 1920x1080 and 390x844 (45.2 s).
+- **Local AA-3D v2 gate approximation** passes all 18 checks: first frame **4,470 ms**, **598 frames** between 3 s and 13 s (59.8 fps), max rAF gap **472.5 ms**, package **22.866 MiB in 19 files**, zero errors/outside requests, WebGPU-disabled run renders. Report: `docs/qa/aa3d-local-gate.json`.
 - The local gate is **not the official AA-3D v2 gate** and no official score or pass is claimed.
 - Full commands, measured numbers, screenshots and limitations: [docs/QA.md](docs/QA.md) and [docs/qa/iteration-log.md](docs/qa/iteration-log.md).
 

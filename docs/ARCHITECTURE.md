@@ -60,6 +60,8 @@ AA-3D v2's published methodology specifies three.js `0.186.0` with `WebGLRendere
 | `src/engine/CameraRig.ts` | Preset poses, orbit, pinch zoom, pan, damping |
 | `src/engine/TideStage.ts` | Renderer setup, fixed-step loop, input, quality tiers, state bridge |
 | `src/ui/*` | Loading screen, HUD, keyboard, stop bank, gauges, mobile sheets, placards |
+| `src/ui/ThemeToggle.tsx` | Top-right light/dark control; updates `data-theme`, `theme-color` and `localStorage` |
+| `public/theme-boot.js` | Same-origin blocking boot script that applies the stored theme before first paint |
 | `src/state/store.ts` | Zustand store for throttled UI state |
 | `scripts/blender/*` | Deterministic Blender authoring, baking, GLB export, sanitisation, references |
 | `scripts/validate-manifest.mjs` | Structural and byte-size validation of the GLB/manifest contract |
@@ -151,7 +153,7 @@ Priority: `error > loading > drowned > greatSwell > antiphon > playing > listeni
 | MEDIUM | 563,024 | 255 | 1024 | 1.5 | analytic | 0.08 |
 | LOW | 563,010 | 241 | 1024 | 1.25 | analytic | off |
 
-Measured on 2026-12-21 with Google Chrome 159 on Qualcomm Adreno X1-45 (D3D11) at 1920x1080: HIGH 52.6 fps / 8,758 ms first frame; MEDIUM 52.72 fps / 9,752 ms; LOW 47.99 fps / 9,920 ms. Full numbers are in `docs/QA.md`.
+Measured on 2026-12-21 with Google Chrome 159 on Qualcomm Adreno X1-45 (D3D11) at 1920x1080: HIGH 59.8 fps / 4,470 ms first frame; MEDIUM 60.18 fps / 4,326 ms; LOW 59.98 fps / 4,209 ms. Full numbers are in `docs/QA.md`.
 
 Deliberate deviation from the initial brief: all tiers share the same authored 279,434-triangle geometry, so there are no geometry LODs; MEDIUM and LOW reduce cost through DPR caps, post-processing, planar reflection and shadow-map size. HIGH draw calls (368) exceed the brief's initial 110 target because the count includes shadow, planar-reflection and post passes; HIGH triangles remain under the 650k target. All controls stay available at every tier.
 
@@ -160,6 +162,13 @@ Start HIGH on desktop, LOW on coarse-pointer/<=700 px. Optional `?quality=high|m
 The runtime hero camera is `(0, 3.8, 20.0) -> (0, 5.6, 0)` at FOV 44, chosen after comparing four compositions so the tide pool and its reflection remain visible above the HUD. Blender's `CAM_Nave` reference keeps the original `(0, 3.2, 18.5) -> (0, 6.2, 0)` at FOV 40.
 
 Hotspots are HTML buttons projected from the 3D camera; anchors are overridden in `src/engine/Organ.ts` (`HOTSPOT_OVERRIDES`) to sit on visible features above the bottom panels.
+
+## 6a. Presentation chrome and typecheck split
+
+- Dark is the product default. `public/theme-boot.js` (a classic same-origin script in `<head>`, allowed by `script-src 'self'`) reads `localStorage["antiphon-theme"]` and sets `data-theme` plus `theme-color` before first paint, preventing a flash. The top-right `ThemeToggle` swaps the sun/moon icons and persists the choice. The light theme is cool titanium silver with ink-dark text (`#dfe5ec` / `#16242c`), not a warm cream. The 3D artwork remains the blue-hour scene in both themes.
+- Every scrolling surface reveals a thin brass scrollbar thumb only while that pane is hovered or focused (overlay hover-reveal CSS, WebKit and Firefox properties), so classic OS scrollbars do not appear in the product UI.
+- `tsconfig.json` typechecks `src/` only. `tsconfig.test.json` typechecks `tests/` and the Vite/Vitest/Playwright config files. `npm run typecheck` runs both; `build` and `build:aa3d` use the production config.
+- `public/robots.txt` and `public/sitemap.xml` point to the live origin; `index.html` sets canonical, `og:url`, `og:image` and `twitter:image` to `https://antiphon-psi.vercel.app/`.
 
 ## 7. Interaction
 

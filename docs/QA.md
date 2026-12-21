@@ -28,9 +28,9 @@ GitHub Actions runs the same scripts on Node 22.
 | Typecheck | `& 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' run --bun typecheck` | exit 0, `tsc --noEmit` |
 | Unit tests | `& 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' run --bun test` | exit 0, **6 files / 120 tests passed** |
 | Manifest | `& 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' scripts/validate-manifest.mjs` | exit 0, **PASS** |
-| Production build | `& 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' run --bun build` | exit 0, Vite 7.3.8, 76 modules |
+| Production build | `& 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' run --bun build` | exit 0, Vite 7.3.8, 77 modules |
 | AA delivery build | `& 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' run --bun build:aa3d` | exit 0 |
-| Full Playwright e2e | `& 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' node_modules/@playwright/test/cli.js test tests/e2e/antiphon.spec.ts` | exit 0, **7 passed (29.0 s)** |
+| Full Playwright e2e | `& 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' node_modules/@playwright/test/cli.js test tests/e2e/antiphon.spec.ts` | exit 0, **8 passed (45.2 s)** |
 | CI software smoke | `$env:PW_SOFTWARE='1'; & 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' node_modules/@playwright/test/cli.js test tests/e2e/smoke.spec.ts` | exit 0, **1 passed (2.7 m)** |
 | AA local gate | `& 'C:\Users\Devayan Mandal\.bun\bin\bun.exe' scripts/aa3d-gate.mjs` | exit 0, **PASSED (local approximation)** |
 | Blender build | `& 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' -b --factory-startup --python-exit-code 1 --python scripts\blender\build_antiphon.py -- --reuse-textures` | `ANTIPHON_BUILD_OK`, 8.23 s |
@@ -77,36 +77,42 @@ Representative measured simulation facts from the suites:
   enters Great Swell, `swellsCompleted=1`; 720 further steps end it with the
   count still 1.
 
-## 4. Browser end-to-end: 7 passed (29.0 s)
+## 4. Browser end-to-end: 8 passed (45.2 s)
 
 Commands and environment: full suite with Google Chrome 159 on hardware WebGL2
 (Adreno X1-45).
 
 1. `loads live, renders a nonblank organ and makes zero errors or outside requests`
-   (5.4 s): title/subtitle, loading overlay gone, state ready, canvas nonblank,
+   (7.8 s): title/subtitle, loading overlay gone, state ready, canvas nonblank,
    zero console/page/request/outside errors, screenshot `docs/screenshots/01-nave-hero.png`.
 2. `manual keyboard sustains notes, unlocks audio, and every stop changes audible state`
-   (3.0 s): audio locked before gesture; `Z` holds C3; key mesh gets `is-sounding`;
+   (4.2 s): audio locked before gesture; `Z` holds C3; key mesh gets `is-sounding`;
    audio unlocks; Vitrum and Tonitrus join `activeStops`; Vox leaves; mute toggles on and off.
 3. `sluice raises the tide, DROWNED engages, and holding Sump recovers it`
-   (2.9 s): real range input sets sluice, tide reaches DROWNED, slider disabled and
+   (4.1 s): real range input sets sluice, tide reaches DROWNED, slider disabled and
    sluice forced to 0, holding Sump clears DROWNED below 86%, screenshot
    `docs/screenshots/05-drowned.png`.
-4. `the 48-second Antiphon reaches the Great Swell and returns cleanly` (3.1 s):
+4. `the 48-second Antiphon reaches the Great Swell and returns cleanly` (4.7 s):
    Antiphon button starts the score, 48.3 s enters Great Swell with
    `swellsCompleted=1`, a further 6.2 s ends it and the count stays 1;
    screenshot `docs/screenshots/06-great-swell.png`.
 5. `four camera presets move the view and all four hotspots open real placards`
-   (10.1 s): Nave/Console/Crown/Tide Crypt presets switch, all four placards open
+   (11.9 s): Nave/Console/Crown/Tide Crypt presets switch, all four placards open
    and close via Close button or Escape; screenshots `02-console.png`,
    `03-crown.png`, `04-tide-crypt.png`.
-6. `shows an honest error screen when WebGL2 is unavailable` (0.42 s): `getContext`
+6. `shows an honest error screen when WebGL2 is unavailable` (0.62 s): `getContext`
    for WebGL/WebGL2 is stubbed to null before load; the error screen appears with
    "WebGL2 is not available".
-7. `mobile 390x844 > keeps every console reachable in tabs with no horizontal overflow`
-   (3.3 s): document and body scrollWidth fit 390 px; Keys sheet plays C4; Stops &
-   Tide sheet shows all four stops, sluice, Bellows and Sump; Music sheet shows
-   Antiphon and Mute; screenshot `docs/screenshots/07-mobile-keys.png`.
+7. `theme toggle switches to light and persists across reload` (5.9 s): dark by
+   default; the top-right control sets `data-theme=light`, updates `theme-color` to
+   `#dfe5ec`, stores `antiphon-theme=light`, survives a reload before first paint
+   (checked at DOMContentLoaded), and toggles back to dark; screenshot
+   `docs/screenshots/09-light-theme.png`.
+8. `mobile 390x844 > keeps every console reachable in tabs with no horizontal overflow`
+   (4.7 s): theme toggle visible; document and body scrollWidth fit 390 px; Keys
+   sheet plays C4; Stops & Tide sheet shows all four stops, sluice, Bellows and
+   Sump; Music sheet shows Antiphon and Mute; screenshot
+   `docs/screenshots/07-mobile-keys.png`.
 
 The CI software smoke passes in headless Chromium/SwiftShader at 1280x720 with
 `?quality=low`: it checks first frame, a nonblank canvas, keyboard note and audio
@@ -121,22 +127,22 @@ Report: `docs/qa/aa3d-local-gate.json` (18 checks, all passed).
 | --- | --- |
 | `index.html` exists | yes |
 | No symlinks | none |
-| Package <= 500 MiB | 22.858 MiB in 16 files |
+| Package <= 500 MiB | 22.866 MiB in 19 files |
 | No AI model, maker or build tool names in shipped text | none |
 | No such names in GLB metadata | none |
-| First frame <= 30 s | **8,758 ms** (wall from navigation: 8,881 ms) |
+| First frame <= 30 s | **4,470 ms** (wall from navigation: 4,968 ms) |
 | Zero page errors | `[]` |
 | Zero console errors | `[]` |
 | Zero failed local requests | `[]` |
 | Zero outside requests | `[]` |
-| >= 100 frames between 3 s and 13 s | **526 frames (52.6 fps)** |
-| No pause > 5 s after first frame | **724.3 ms** max rAF gap |
-| Frame count rises | 112 -> 638 |
-| Running time rises | 2.31 s -> 12.25 s |
-| Largest 3D canvas nonblank at 3 s | mean 44.61, stddev 43.17, nonDark 0.671 |
-| Largest 3D canvas nonblank at 13 s | mean 44.85, stddev 43.31, nonDark 0.670 |
+| >= 100 frames between 3 s and 13 s | **598 frames (59.8 fps)** |
+| No pause > 5 s after first frame | **472.5 ms** max rAF gap |
+| Frame count rises | 151 -> 749 |
+| Running time rises | 2.58 s -> 12.57 s |
+| Largest 3D canvas nonblank at 3 s | mean 44.87, stddev 43.12, nonDark 0.675 |
+| Largest 3D canvas nonblank at 13 s | mean 45.72, stddev 43.80, nonDark 0.676 |
 | Live simulation state present | `idle -> idle` |
-| WebGPU-disabled run renders | mean 45.11, stddev 43.97, nonDark 0.672; zero errors |
+| WebGPU-disabled run renders | mean 45.18, stddev 43.41, nonDark 0.677; zero errors |
 
 **This is a local approximation of the published AA-3D v2 rules, not the official
 AA-3D v2 gate.** The official environment runs on an NVIDIA L4 and was not run
@@ -147,9 +153,9 @@ Adreno X1-45 GPU.
 
 | Tier | First frame | FPS sample | Draw calls (all passes) | Triangles (all passes) | Max frame gap |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| HIGH | 8,758 ms (gate) | 52.6 | 368 | 572,846 | 724.3 ms |
-| MEDIUM | 9,752 ms | 52.72 | 255 | 563,024 | 414.5 ms |
-| LOW | 9,920 ms | 47.99 | 241 | 563,010 | 766.4 ms |
+| HIGH | 4,470 ms (gate) | 59.8 | 368 | 572,846 | 472.5 ms |
+| MEDIUM | 4,326 ms | 60.18 | 255 | 563,024 | 469.0 ms |
+| LOW | 4,209 ms | 59.98 | 241 | 563,010 | 478.1 ms |
 
 Tier selection: HIGH on desktop, LOW on coarse-pointer or <=700 px; `?quality=high|medium|low`
 locks a tier. Tiers differ in DPR cap (2 / 1.5 / 1.25), bloom (0.14 / 0.08 / off),
@@ -204,7 +210,7 @@ against the production build and inspected with the image reader:
 - `06-great-swell.png`: Great Swell with all ranks glowing and the final chord held.
 - `07-mobile-keys.png` (390x844): mobile title, camera row, tabs and Keys sheet.
 - `08-live-production.png`: first frame captured from the live Vercel production URL.
-- `social-preview.png` (1280x640, 457,555 bytes): social card, byte-identical to
+- `social-preview.png` (1280x640, 455,574 bytes): social card, byte-identical to
   `public/og-image.png`.
 
 The visual decisions, defects and fixes are logged with measurements in
