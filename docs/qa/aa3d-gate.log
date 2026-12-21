@@ -1,20 +1,20 @@
 [aa3d-gate] PASS index.html exists
 [aa3d-gate] PASS no symlinks in package :: []
-[aa3d-gate] PASS package <= 500 MiB :: 22.86 MiB in 16 files
+[aa3d-gate] PASS package <= 500 MiB :: 22.87 MiB in 19 files
 [aa3d-gate] PASS no AI model, maker or build tool names in shipped text :: []
 [aa3d-gate] PASS no AI model, maker or build tool names in GLB metadata :: []
-[aa3d-gate] PASS first frame <= 30 s :: 8758 ms (wall from navigation: 8881 ms)
+[aa3d-gate] PASS first frame <= 30 s :: 4470 ms (wall from navigation: 4968 ms)
 [aa3d-gate] PASS zero page errors :: []
 [aa3d-gate] PASS zero console errors :: []
 [aa3d-gate] PASS zero failed local requests :: []
 [aa3d-gate] PASS zero outside requests :: []
-[aa3d-gate] PASS >=100 frames between 3 s and 13 s :: 526 frames
-[aa3d-gate] PASS no pause > 5 s after first frame :: 724.3 ms max rAF gap
-[aa3d-gate] PASS frame count rises :: 112 -> 638
-[aa3d-gate] PASS running time rises :: 2.31 s -> 12.25 s
-[aa3d-gate] PASS largest 3D canvas nonblank at 3 s :: {"mean":44.61,"stddev":43.17,"nonDarkFraction":0.671,"min":0,"max":251.1,"width":1920,"height":1080}
-[aa3d-gate] PASS largest 3D canvas nonblank at 13 s :: {"mean":44.85,"stddev":43.31,"nonDarkFraction":0.67,"min":0,"max":251.1,"width":1920,"height":1080}
+[aa3d-gate] PASS >=100 frames between 3 s and 13 s :: 598 frames
+[aa3d-gate] PASS no pause > 5 s after first frame :: 472.5 ms max rAF gap
+[aa3d-gate] PASS frame count rises :: 151 -> 749
+[aa3d-gate] PASS running time rises :: 2.58 s -> 12.57 s
+[aa3d-gate] PASS largest 3D canvas nonblank at 3 s :: {"mean":44.87,"stddev":43.12,"nonDarkFraction":0.675,"min":0,"max":251.1,"width":1920,"height":1080}
+[aa3d-gate] PASS largest 3D canvas nonblank at 13 s :: {"mean":45.72,"stddev":43.8,"nonDarkFraction":0.676,"min":0,"max":251.1,"width":1920,"height":1080}
 [aa3d-gate] PASS live simulation state present :: idle -> idle
-[aa3d-gate] PASS WebGPU-disabled run renders :: {"mean":45.11,"stddev":43.97,"nonDarkFraction":0.672,"min":0,"max":251.1,"width":1920,"height":1080}
+[aa3d-gate] PASS WebGPU-disabled run renders :: {"mean":45.18,"stddev":43.41,"nonDarkFraction":0.677,"min":0,"max":251.1,"width":1920,"height":1080}
 [aa3d-gate] report: C:\Users\Devayan Mandal\Documents\GitHub\antiphon\docs\qa\aa3d-local-gate.json
 [aa3d-gate] PASSED (local approximation, not the official AA-3D v2 gate)

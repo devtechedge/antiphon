@@ -2,16 +2,15 @@ $ vitest run
 
  RUN  v4.1.12 C:/Users/Devayan Mandal/Documents/GitHub/antiphon
 
- ✓ tests/unit/keymap.test.ts (6 tests) 32ms
- ✓ tests/unit/tide-hydraulics.test.ts (13 tests) 67ms
- ✓ tests/unit/wind-chest.test.ts (13 tests) 117ms
- ✓ tests/unit/antiphon-score.test.ts (13 tests) 80ms
- ✓ tests/unit/audio.test.ts (37 tests) 785ms
- ✓ tests/unit/organ-state.test.ts (38 tests) 1828ms
-     ✓ keeps the frame invariants across a varied fixed-step run  432ms
+ ✓ tests/unit/keymap.test.ts (6 tests) 9ms
+ ✓ tests/unit/tide-hydraulics.test.ts (13 tests) 35ms
+ ✓ tests/unit/wind-chest.test.ts (13 tests) 65ms
+ ✓ tests/unit/antiphon-score.test.ts (13 tests) 60ms
+ ✓ tests/unit/audio.test.ts (37 tests) 488ms
+ ✓ tests/unit/organ-state.test.ts (38 tests) 1058ms
 
  Test Files  6 passed (6)
       Tests  120 passed (120)
-   Start at  21:49:15
-   Duration  2.59s (transform 1.51s, setup 0ms, import 1.89s, tests 2.91s, environment 2ms)
+   Start at  22:51:06
+   Duration  1.54s (transform 931ms, setup 0ms, import 1.25s, tests 1.71s, environment 3ms)
 

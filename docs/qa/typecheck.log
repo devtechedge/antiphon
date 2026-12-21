@@ -1,1 +1,1 @@
-$ tsc --noEmit
+$ tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json
