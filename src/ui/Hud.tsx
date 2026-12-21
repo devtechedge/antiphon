@@ -7,6 +7,7 @@ import { Keyboard } from './Keyboard';
 import { MobileConsole } from './MobileConsole';
 import { StopBank } from './StopBank';
 import { TideControls } from './TideControls';
+import { ThemeToggle } from './ThemeToggle';
 import { Transport } from './Transport';
 
 function useIsNarrow(): boolean {
@@ -60,6 +61,7 @@ export function Hud(): React.JSX.Element {
 
       <Hotspots />
       <CameraDock compact={isNarrow} />
+      <ThemeToggle />
 
       {isNarrow ? (
         <MobileConsole />
