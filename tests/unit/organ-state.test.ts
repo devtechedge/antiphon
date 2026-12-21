@@ -9,6 +9,7 @@ import {
   type EngineInput,
   type StopSet,
 } from '../../src/sim/contracts';
+import { activeNotesAtBeat } from '../../src/sim/AntiphonScore';
 import {
   FINAL_CHORD,
   GREAT_SWELL_CHORD,
@@ -495,6 +496,30 @@ describe('OrganState DROWNED', () => {
     expect(f.state).toBe('listening');
     expect(f.drowned).toBe(false);
     expect(f.lowPassHz).toBe(20000);
+  });
+
+  it('returns to playing with held notes on the clear frame, and to idle with none', () => {
+    const organ = new OrganState();
+    let f = organ.step(DT, makeInput({ userStops: ALL_ON, heldNotes: new Set([60]) }));
+    for (let i = 0; i < 6000 && !f.drowned; i++) {
+      f = organ.step(DT, makeInput({ userStops: ALL_ON, heldNotes: new Set([60]), sluice: 1 }));
+    }
+    expect(f.drowned).toBe(true);
+    expect(f.soundingNotes).toEqual([]);
+
+    let clearFrame: EngineFrame | null = null;
+    for (let i = 0; i < 4000; i++) {
+      f = organ.step(DT, makeInput({ userStops: ALL_ON, heldNotes: new Set([60]), pumping: true }));
+      if (!f.drowned) {
+        clearFrame = f;
+        break;
+      }
+    }
+    expect(clearFrame).not.toBeNull();
+    expect(clearFrame!.state).toBe('playing');
+    expect(clearFrame!.soundingNotes).toEqual([60]);
+    expect(clearFrame!.awash).toBe(true);
+    expect(clearFrame!.activeStops).toEqual(['vox', 'unda', 'vitrum']);
   });
 
   it('DROWNED aborts a running Antiphon, clears awaitingSwell and does not resume the score', () => {
@@ -1056,6 +1081,16 @@ describe('OrganState determinism and invariants', () => {
         expect(f.soundingNotes).toEqual([]);
         expect(f.sluice).toBe(0);
         expect(f.antiphon.active).toBe(false);
+        expect(f.antiphon.notes).toEqual([]);
+      }
+      if (f.antiphon.active) {
+        expect(f.antiphon.beat).toBeLessThanOrEqual(48);
+        expect(f.antiphon.notes).toEqual(activeNotesAtBeat(f.antiphon.beat));
+        if (f.wind > 2) {
+          for (const midi of f.antiphon.notes) expect(f.soundingNotes).toContain(midi);
+        }
+      } else {
+        expect(f.antiphon.notes).toEqual([]);
       }
       if (f.wind <= 2) expect(f.soundingNotes).toEqual([]);
       if (f.wind < 25) expect(f.activeStops).not.toContain('vitrum');

@@ -88,7 +88,7 @@ export class TideHydraulics {
     const pumping = !!input?.pumping;
 
     // While DROWNED the sluice gate auto-closes and stays shut.
-    let effectiveSluice = this.drowned ? 0 : requestedSluice;
+    const effectiveSluice = this.drowned ? 0 : requestedSluice;
 
     if (stepDt > 0) {
       const rate = tideDerivative(this.level, effectiveSluice, pumping);
@@ -102,7 +102,6 @@ export class TideHydraulics {
       this.drowned = false;
     }
 
-    if (this.drowned) effectiveSluice = 0;
     // On the step that clears DROWNED the caller's sluice applies again immediately.
     const reportedSluice = this.drowned ? 0 : requestedSluice;
     const awash = this.level >= TIDE_AWASH_LEVEL;

@@ -297,7 +297,7 @@ export class OrganState {
 
     const source = input ?? EMPTY_INPUT;
     const heldNotes: ReadonlySet<number> = source.heldNotes ?? EMPTY_INPUT.heldNotes;
-    const userStops = normalizeStops(source.userStops);
+    const userStops = normalizeStops(source.userStops ?? DEFAULT_USER_STOPS);
     const bellows = Boolean(source.bellows);
     const pumping = Boolean(source.pumping);
     const requestedSluice = Number.isFinite(source.sluice) ? source.sluice : 0;
@@ -411,9 +411,11 @@ export class OrganState {
     // 8. Ordinary FSM transitions.
     const inputActivity =
       manualHeld.length > 0 || bellows || pumping || sluiceChanged || stopChanged || heldChanged;
-    if (
+    if (returnedFromDrowned) {
+      // The clear frame itself is idle; only playable held notes pull it to playing.
+      if (manualHeld.length > 0) this.stateName = 'playing';
+    } else if (
       !antiphonJustCompleted &&
-      !returnedFromDrowned &&
       !greatSwellJustEnded &&
       (this.stateName === 'idle' || this.stateName === 'listening' || this.stateName === 'playing')
     ) {
