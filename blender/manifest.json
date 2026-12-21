@@ -1,0 +1,876 @@
+{
+  "generatedBy": "scripts/blender/build_antiphon.py",
+  "seed": 1717,
+  "blenderVersion": "5.3.1",
+  "files": {
+    "organ": {
+      "path": "public/assets/organ.glb",
+      "bytes": 7641720,
+      "triangles": 100360,
+      "nodes": [
+        "HOTSPOT_CONSOLE",
+        "HOTSPOT_VITRUM",
+        "MECH_SwellL",
+        "MECH_SwellR",
+        "ORG_Case",
+        "GAUGE_NEEDLE",
+        "ORG_Key_A3",
+        "ORG_Key_A4",
+        "ORG_Key_As3",
+        "ORG_Key_As4",
+        "ORG_Key_B3",
+        "ORG_Key_B4",
+        "ORG_Key_C3",
+        "ORG_Key_C4",
+        "ORG_Key_Cs3",
+        "ORG_Key_Cs4",
+        "ORG_Key_D3",
+        "ORG_Key_D4",
+        "ORG_Key_Ds3",
+        "ORG_Key_Ds4",
+        "ORG_Key_E3",
+        "ORG_Key_E4",
+        "ORG_Key_F3",
+        "ORG_Key_F4",
+        "ORG_Key_Fs3",
+        "ORG_Key_Fs4",
+        "ORG_Key_G3",
+        "ORG_Key_G4",
+        "ORG_Key_Gs3",
+        "ORG_Key_Gs4",
+        "STOP_TONITRUS",
+        "STOP_UNDA",
+        "STOP_VITRUM",
+        "STOP_VOX",
+        "ORG_Console",
+        "ORG_Pipes_Tonitrus",
+        "ORG_Pipes_Unda",
+        "ORG_Pipes_Vitrum",
+        "ORG_Pipes_Vox"
+      ],
+      "materials": [
+        "MAT_Oak_Black",
+        "MAT_Brass_Aged",
+        "MAT_Barnacle",
+        "MAT_Steel_Dark",
+        "MAT_Ivory",
+        "MAT_Ebony",
+        "MAT_Oak_Polished",
+        "MAT_Leather",
+        "MAT_Parchment",
+        "MAT_Copper_Tonitrus",
+        "MAT_Tin_Unda",
+        "MAT_Glass_Vitrum",
+        "MAT_Tin_Vox"
+      ],
+      "extensionsUsed": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_specular",
+        "EXT_texture_webp"
+      ]
+    },
+    "tideworks": {
+      "path": "public/assets/tideworks.glb",
+      "bytes": 3050552,
+      "triangles": 7760,
+      "nodes": [
+        "MECH_BellowsA",
+        "MECH_BellowsB",
+        "MECH_BellowsC",
+        "MECH_CryptGrille",
+        "MECH_SluiceGate",
+        "ROTOR_Sump",
+        "MECH_Sump",
+        "ROTOR_Turbine",
+        "MECH_Turbine",
+        "WHEEL_Sluice"
+      ],
+      "materials": [
+        "MAT_Oak_Black",
+        "MAT_Leather",
+        "MAT_Oak_Polished",
+        "MAT_Steel_Dark",
+        "MAT_Brass_Aged",
+        "MAT_Ebony",
+        "MAT_Copper_Verdigris"
+      ],
+      "extensionsUsed": [
+        "KHR_materials_clearcoat",
+        "EXT_texture_webp"
+      ]
+    },
+    "props": {
+      "path": "public/assets/props.glb",
+      "bytes": 3742056,
+      "triangles": 36188,
+      "nodes": [
+        "LIT_Candles",
+        "PROP_Float_0",
+        "PROP_Float_1",
+        "PROP_Float_2",
+        "PROP_Float_3",
+        "PROP_Float_4",
+        "PROP_Float_5",
+        "PROP_Float_6",
+        "PROP_Floats",
+        "PROP_Kelp",
+        "PROP_Rope"
+      ],
+      "materials": [
+        "MAT_Wax",
+        "MAT_Flame",
+        "MAT_Ebony",
+        "MAT_Brass_Aged",
+        "MAT_Oak_Black",
+        "MAT_Steel_Dark",
+        "MAT_Rope",
+        "MAT_Kelp"
+      ],
+      "extensionsUsed": [
+        "KHR_materials_emissive_strength",
+        "KHR_materials_specular",
+        "EXT_texture_webp"
+      ]
+    },
+    "cavern": {
+      "path": "public/assets/cavern.glb",
+      "bytes": 7960852,
+      "triangles": 135126,
+      "nodes": [
+        "ENV_Cavern",
+        "ENV_TidePool"
+      ],
+      "materials": [
+        "MAT_Basalt_Wet",
+        "MAT_Limestone",
+        "MAT_Steel_Dark",
+        "MAT_Barnacle"
+      ],
+      "extensionsUsed": [
+        "EXT_texture_webp"
+      ]
+    }
+  },
+  "anchors": {
+    "pipeMouths": {
+      "unda": [
+        {
+          "midi": 48,
+          "note": "C3",
+          "position": [
+            -3.8296,
+            1.7059,
+            2.3879
+          ]
+        },
+        {
+          "midi": 49,
+          "note": "C#3",
+          "position": [
+            -3.5829,
+            1.8196,
+            2.3987
+          ]
+        },
+        {
+          "midi": 50,
+          "note": "D3",
+          "position": [
+            -3.3161,
+            1.9177,
+            2.408
+          ]
+        },
+        {
+          "midi": 51,
+          "note": "D#3",
+          "position": [
+            -3.026,
+            2.0648,
+            2.422
+          ]
+        },
+        {
+          "midi": 52,
+          "note": "E3",
+          "position": [
+            -2.713,
+            2.1588,
+            2.431
+          ]
+        },
+        {
+          "midi": 53,
+          "note": "F3",
+          "position": [
+            -2.3779,
+            2.2982,
+            2.4442
+          ]
+        },
+        {
+          "midi": 54,
+          "note": "F#3",
+          "position": [
+            -2.0145,
+            2.4548,
+            2.4591
+          ]
+        },
+        {
+          "midi": 55,
+          "note": "G3",
+          "position": [
+            -1.6256,
+            2.55,
+            2.4698
+          ]
+        },
+        {
+          "midi": 56,
+          "note": "G#3",
+          "position": [
+            -1.2247,
+            2.55,
+            2.471
+          ]
+        },
+        {
+          "midi": 57,
+          "note": "A3",
+          "position": [
+            -0.8322,
+            2.481,
+            2.4616
+          ]
+        },
+        {
+          "midi": 58,
+          "note": "A#3",
+          "position": [
+            -0.4577,
+            2.3891,
+            2.4529
+          ]
+        },
+        {
+          "midi": 59,
+          "note": "B3",
+          "position": [
+            -0.1016,
+            2.2879,
+            2.4432
+          ]
+        },
+        {
+          "midi": 60,
+          "note": "C4",
+          "position": [
+            0.1016,
+            2.2879,
+            2.4432
+          ]
+        },
+        {
+          "midi": 61,
+          "note": "C#4",
+          "position": [
+            0.4577,
+            2.3891,
+            2.4529
+          ]
+        },
+        {
+          "midi": 62,
+          "note": "D4",
+          "position": [
+            0.8322,
+            2.481,
+            2.4616
+          ]
+        },
+        {
+          "midi": 63,
+          "note": "D#4",
+          "position": [
+            1.2247,
+            2.55,
+            2.471
+          ]
+        },
+        {
+          "midi": 64,
+          "note": "E4",
+          "position": [
+            1.6256,
+            2.55,
+            2.4698
+          ]
+        },
+        {
+          "midi": 65,
+          "note": "F4",
+          "position": [
+            2.0145,
+            2.4548,
+            2.4591
+          ]
+        },
+        {
+          "midi": 66,
+          "note": "F#4",
+          "position": [
+            2.3779,
+            2.2982,
+            2.4442
+          ]
+        },
+        {
+          "midi": 67,
+          "note": "G4",
+          "position": [
+            2.713,
+            2.1588,
+            2.431
+          ]
+        },
+        {
+          "midi": 68,
+          "note": "G#4",
+          "position": [
+            3.026,
+            2.0648,
+            2.422
+          ]
+        },
+        {
+          "midi": 69,
+          "note": "A4",
+          "position": [
+            3.3161,
+            1.9177,
+            2.408
+          ]
+        },
+        {
+          "midi": 70,
+          "note": "A#4",
+          "position": [
+            3.5829,
+            1.8196,
+            2.3987
+          ]
+        },
+        {
+          "midi": 71,
+          "note": "B4",
+          "position": [
+            3.8296,
+            1.7059,
+            2.3879
+          ]
+        }
+      ],
+      "vox": [
+        {
+          "midi": 48,
+          "note": "C3",
+          "position": [
+            -3.4616,
+            1.9749,
+            1.4438
+          ]
+        },
+        {
+          "midi": 49,
+          "note": "C#3",
+          "position": [
+            -3.2136,
+            2.0265,
+            1.4492
+          ]
+        },
+        {
+          "midi": 50,
+          "note": "D3",
+          "position": [
+            -2.9507,
+            2.1165,
+            1.4586
+          ]
+        },
+        {
+          "midi": 51,
+          "note": "D#3",
+          "position": [
+            -2.6716,
+            2.1831,
+            1.4655
+          ]
+        },
+        {
+          "midi": 52,
+          "note": "E3",
+          "position": [
+            -2.377,
+            2.2652,
+            1.4741
+          ]
+        },
+        {
+          "midi": 53,
+          "note": "F3",
+          "position": [
+            -2.0638,
+            2.3614,
+            1.4841
+          ]
+        },
+        {
+          "midi": 54,
+          "note": "F#3",
+          "position": [
+            -1.7338,
+            2.4273,
+            1.491
+          ]
+        },
+        {
+          "midi": 55,
+          "note": "G3",
+          "position": [
+            -1.3928,
+            2.466,
+            1.495
+          ]
+        },
+        {
+          "midi": 56,
+          "note": "G#3",
+          "position": [
+            -1.0488,
+            2.4562,
+            1.494
+          ]
+        },
+        {
+          "midi": 57,
+          "note": "A3",
+          "position": [
+            -0.7158,
+            2.3606,
+            1.484
+          ]
+        },
+        {
+          "midi": 58,
+          "note": "A#3",
+          "position": [
+            -0.397,
+            2.3201,
+            1.4798
+          ]
+        },
+        {
+          "midi": 59,
+          "note": "B3",
+          "position": [
+            -0.0891,
+            2.2561,
+            1.4731
+          ]
+        },
+        {
+          "midi": 60,
+          "note": "C4",
+          "position": [
+            0.0891,
+            2.2561,
+            1.4731
+          ]
+        },
+        {
+          "midi": 61,
+          "note": "C#4",
+          "position": [
+            0.397,
+            2.3201,
+            1.4798
+          ]
+        },
+        {
+          "midi": 62,
+          "note": "D4",
+          "position": [
+            0.7158,
+            2.3606,
+            1.484
+          ]
+        },
+        {
+          "midi": 63,
+          "note": "D#4",
+          "position": [
+            1.0488,
+            2.4562,
+            1.494
+          ]
+        },
+        {
+          "midi": 64,
+          "note": "E4",
+          "position": [
+            1.3928,
+            2.466,
+            1.495
+          ]
+        },
+        {
+          "midi": 65,
+          "note": "F4",
+          "position": [
+            1.7338,
+            2.4273,
+            1.491
+          ]
+        },
+        {
+          "midi": 66,
+          "note": "F#4",
+          "position": [
+            2.0638,
+            2.3614,
+            1.4841
+          ]
+        },
+        {
+          "midi": 67,
+          "note": "G4",
+          "position": [
+            2.377,
+            2.2652,
+            1.4741
+          ]
+        },
+        {
+          "midi": 68,
+          "note": "G#4",
+          "position": [
+            2.6716,
+            2.1831,
+            1.4655
+          ]
+        },
+        {
+          "midi": 69,
+          "note": "A4",
+          "position": [
+            2.9507,
+            2.1165,
+            1.4586
+          ]
+        },
+        {
+          "midi": 70,
+          "note": "A#4",
+          "position": [
+            3.2136,
+            2.0265,
+            1.4492
+          ]
+        },
+        {
+          "midi": 71,
+          "note": "B4",
+          "position": [
+            3.4616,
+            1.9749,
+            1.4438
+          ]
+        }
+      ],
+      "vitrum": [
+        {
+          "midi": 48,
+          "note": "C3",
+          "position": [
+            -2.55,
+            3.472,
+            3.0648
+          ]
+        },
+        {
+          "midi": 49,
+          "note": "C#3",
+          "position": [
+            -2.3283,
+            3.4936,
+            3.1773
+          ]
+        },
+        {
+          "midi": 50,
+          "note": "D3",
+          "position": [
+            -2.1065,
+            3.5151,
+            3.28
+          ]
+        },
+        {
+          "midi": 51,
+          "note": "D#3",
+          "position": [
+            -1.8848,
+            3.5367,
+            3.3728
+          ]
+        },
+        {
+          "midi": 52,
+          "note": "E3",
+          "position": [
+            -1.663,
+            3.5583,
+            3.4558
+          ]
+        },
+        {
+          "midi": 53,
+          "note": "F3",
+          "position": [
+            -1.4413,
+            3.5798,
+            3.529
+          ]
+        },
+        {
+          "midi": 54,
+          "note": "F#3",
+          "position": [
+            -1.2196,
+            3.6014,
+            3.5924
+          ]
+        },
+        {
+          "midi": 55,
+          "note": "G3",
+          "position": [
+            -0.9978,
+            3.623,
+            3.6459
+          ]
+        },
+        {
+          "midi": 56,
+          "note": "G#3",
+          "position": [
+            -0.7761,
+            3.6445,
+            3.6896
+          ]
+        },
+        {
+          "midi": 57,
+          "note": "A3",
+          "position": [
+            -0.5543,
+            3.6661,
+            3.7234
+          ]
+        },
+        {
+          "midi": 58,
+          "note": "A#3",
+          "position": [
+            -0.3326,
+            3.6877,
+            3.7474
+          ]
+        },
+        {
+          "midi": 59,
+          "note": "B3",
+          "position": [
+            -0.1109,
+            3.7092,
+            3.7616
+          ]
+        },
+        {
+          "midi": 60,
+          "note": "C4",
+          "position": [
+            0.1109,
+            3.7092,
+            3.7616
+          ]
+        },
+        {
+          "midi": 61,
+          "note": "C#4",
+          "position": [
+            0.3326,
+            3.6877,
+            3.7474
+          ]
+        },
+        {
+          "midi": 62,
+          "note": "D4",
+          "position": [
+            0.5543,
+            3.6661,
+            3.7234
+          ]
+        },
+        {
+          "midi": 63,
+          "note": "D#4",
+          "position": [
+            0.7761,
+            3.6445,
+            3.6896
+          ]
+        },
+        {
+          "midi": 64,
+          "note": "E4",
+          "position": [
+            0.9978,
+            3.623,
+            3.6459
+          ]
+        },
+        {
+          "midi": 65,
+          "note": "F4",
+          "position": [
+            1.2196,
+            3.6014,
+            3.5924
+          ]
+        },
+        {
+          "midi": 66,
+          "note": "F#4",
+          "position": [
+            1.4413,
+            3.5798,
+            3.529
+          ]
+        },
+        {
+          "midi": 67,
+          "note": "G4",
+          "position": [
+            1.663,
+            3.5583,
+            3.4558
+          ]
+        },
+        {
+          "midi": 68,
+          "note": "G#4",
+          "position": [
+            1.8848,
+            3.5367,
+            3.3728
+          ]
+        },
+        {
+          "midi": 69,
+          "note": "A4",
+          "position": [
+            2.1065,
+            3.5151,
+            3.28
+          ]
+        },
+        {
+          "midi": 70,
+          "note": "A#4",
+          "position": [
+            2.3283,
+            3.4936,
+            3.1773
+          ]
+        },
+        {
+          "midi": 71,
+          "note": "B4",
+          "position": [
+            2.55,
+            3.472,
+            3.0648
+          ]
+        }
+      ],
+      "tonitrus": [
+        {
+          "midi": 38,
+          "note": "D2",
+          "position": [
+            -4.46,
+            1.98,
+            2.305
+          ]
+        },
+        {
+          "midi": 45,
+          "note": "A2",
+          "position": [
+            -4.11,
+            1.98,
+            2.295
+          ]
+        },
+        {
+          "midi": 50,
+          "note": "D3",
+          "position": [
+            4.11,
+            1.98,
+            2.295
+          ]
+        },
+        {
+          "midi": 57,
+          "note": "A3",
+          "position": [
+            4.46,
+            1.98,
+            2.305
+          ]
+        }
+      ]
+    },
+    "hotspots": {
+      "console": [
+        0.0,
+        2.2,
+        4.2
+      ],
+      "vitrum": [
+        0.0,
+        4.8,
+        1.4
+      ],
+      "turbine": [
+        0.0,
+        0.8,
+        3.4
+      ],
+      "oculus": [
+        -3.5,
+        16.5,
+        -4.5
+      ]
+    }
+  },
+  "totals": {
+    "triangles": 279434
+  }
+}
