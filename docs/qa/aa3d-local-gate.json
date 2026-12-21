@@ -1,0 +1,176 @@
+{
+  "generatedAt": "2026-12-21T16:20:56.757Z",
+  "note": "Local approximation of the AA-3D v2 scene gate. NOT the official AA-3D v2 gate.",
+  "officialBenchmarkGateRun": false,
+  "url": "http://127.0.0.1:62056/?qa=1&quality=high",
+  "browser": "159.0.8154.113",
+  "passed": true,
+  "checks": [
+    {
+      "name": "index.html exists",
+      "pass": true
+    },
+    {
+      "name": "no symlinks in package",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "package <= 500 MiB",
+      "pass": true,
+      "detail": "22.86 MiB in 16 files"
+    },
+    {
+      "name": "no AI model, maker or build tool names in shipped text",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no AI model, maker or build tool names in GLB metadata",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "first frame <= 30 s",
+      "pass": true,
+      "detail": "8758 ms (wall from navigation: 8881 ms)"
+    },
+    {
+      "name": "zero page errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "zero console errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "zero failed local requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "zero outside requests",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": ">=100 frames between 3 s and 13 s",
+      "pass": true,
+      "detail": "526 frames"
+    },
+    {
+      "name": "no pause > 5 s after first frame",
+      "pass": true,
+      "detail": "724.3 ms max rAF gap"
+    },
+    {
+      "name": "frame count rises",
+      "pass": true,
+      "detail": "112 -> 638"
+    },
+    {
+      "name": "running time rises",
+      "pass": true,
+      "detail": "2.31 s -> 12.25 s"
+    },
+    {
+      "name": "largest 3D canvas nonblank at 3 s",
+      "pass": true,
+      "detail": {
+        "mean": 44.61,
+        "stddev": 43.17,
+        "nonDarkFraction": 0.671,
+        "min": 0,
+        "max": 251.1,
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "largest 3D canvas nonblank at 13 s",
+      "pass": true,
+      "detail": {
+        "mean": 44.85,
+        "stddev": 43.31,
+        "nonDarkFraction": 0.67,
+        "min": 0,
+        "max": 251.1,
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "name": "live simulation state present",
+      "pass": true,
+      "detail": "idle -> idle"
+    },
+    {
+      "name": "WebGPU-disabled run renders",
+      "pass": true,
+      "detail": {
+        "mean": 45.11,
+        "stddev": 43.97,
+        "nonDarkFraction": 0.672,
+        "min": 0,
+        "max": 251.1,
+        "width": 1920,
+        "height": 1080
+      }
+    }
+  ],
+  "measurements": {
+    "firstFrameMs": 8758,
+    "wallFirstFrameMs": 8881,
+    "frames3to13": 526,
+    "fps3to13": 52.6,
+    "maxFrameGapMs": 724.3,
+    "frameAt3s": 112,
+    "frameAt13s": 638,
+    "runningTimeAt3s": 2.308333333333328,
+    "runningTimeAt13s": 12.249999999999945,
+    "drawCallsAt13s": 368,
+    "trianglesAt13s": 572846,
+    "canvas3s": {
+      "mean": 44.61,
+      "stddev": 43.17,
+      "nonDarkFraction": 0.671,
+      "min": 0,
+      "max": 251.1,
+      "width": 1920,
+      "height": 1080
+    },
+    "canvas13s": {
+      "mean": 44.85,
+      "stddev": 43.31,
+      "nonDarkFraction": 0.67,
+      "min": 0,
+      "max": 251.1,
+      "width": 1920,
+      "height": 1080
+    },
+    "packageBytes": 23968634,
+    "packageMiB": 22.858,
+    "packageFiles": 16,
+    "bannedNamesFound": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "outsideRequests": [],
+    "webgpuDisabledRun": {
+      "canvas": {
+        "mean": 45.11,
+        "stddev": 43.97,
+        "nonDarkFraction": 0.672,
+        "min": 0,
+        "max": 251.1,
+        "width": 1920,
+        "height": 1080
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "outsideRequests": []
+    }
+  }
+}

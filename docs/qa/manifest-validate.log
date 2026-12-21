@@ -1,0 +1,5 @@
+[validate-manifest] cavern: bytes=7960852 triangles=135126 nodes=2 materials=4 generator="ANTIPHON procedural asset pipeline"
+[validate-manifest] organ: bytes=7641720 triangles=100360 nodes=39 materials=13 generator="ANTIPHON procedural asset pipeline"
+[validate-manifest] tideworks: bytes=3050552 triangles=7760 nodes=10 materials=7 generator="ANTIPHON procedural asset pipeline"
+[validate-manifest] props: bytes=3742056 triangles=36188 nodes=11 materials=8 generator="ANTIPHON procedural asset pipeline"
+[validate-manifest] PASS: 4 GLBs, 22395180 bytes, 279434 triangles, anchors unda=24 vox=24 vitrum=24 tonitrus=4

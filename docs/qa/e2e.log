@@ -1,0 +1,11 @@
+
+Running 6 tests using 1 worker
+
+  ok 1 tests\e2e\antiphon.spec.ts:100:1 › loads live, renders a nonblank organ and makes zero errors or outside requests (13.5s)
+  ok 2 tests\e2e\antiphon.spec.ts:124:1 › manual keyboard sustains notes, unlocks audio, and every stop changes audible state (4.7s)
+  ok 3 tests\e2e\antiphon.spec.ts:154:1 › sluice raises the tide, DROWNED engages, and holding Sump recovers it (5.8s)
+  ok 4 tests\e2e\antiphon.spec.ts:189:1 › the 48-second Antiphon reaches the Great Swell and returns cleanly (6.1s)
+  ok 5 tests\e2e\antiphon.spec.ts:211:1 › four camera presets move the view and all four hotspots open real placards (13.7s)
+  ok 6 tests\e2e\antiphon.spec.ts:248:3 › mobile 390x844 › keeps every console reachable in tabs with no horizontal overflow (8.1s)
+
+  6 passed (53.4s)
