@@ -6,10 +6,10 @@
   "description": "ANTIPHON: The Drowned Organ - a tide-powered pipe organ in a half-drowned sea-cave chapel.",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
-    "build": "tsc --noEmit && vite build",
-    "build:aa3d": "tsc --noEmit && vite build --mode aa3d --outDir dist-aa3d",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "build:aa3d": "tsc --noEmit -p tsconfig.json && vite build --mode aa3d --outDir dist-aa3d",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "gate:aa3d": "node scripts/aa3d-gate.mjs",
