@@ -37,7 +37,7 @@ The piece should feel like a film still from a forgotten coastal mystery: blacke
 - Console plinth: top at `y = 1.2`, front at `z = 4.2`.
 - Tide pool: `z = 5..18`, water rising `y = 0.0..1.6` as tide goes 0..1.
 - Broken 8.4 m rose oculus at `(-3.5, 16.5, -4.5)` opening onto the moonlit sea.
-- Hero camera: position `(0, 3.2, 18.5)`, target `(0, 6.2, 0)`, FOV 40 degrees.
+- Hero camera (runtime): position `(0, 3.8, 20.0)`, target `(0, 5.6, 0)`, FOV 44 degrees. It keeps the whole organ and the reflective tide pool in view above the HUD. The offline Cycles reference camera `CAM_Nave` keeps the brief's original `(0, 3.2, 18.5) -> (0, 6.2, 0)` at FOV 40.
 
 Four camera presets: Nave (hero), Console (keys, stops, gauges), Crown (pipe ranks and oculus), Tide Crypt (bellows, turbine, sluice, sump).
 
