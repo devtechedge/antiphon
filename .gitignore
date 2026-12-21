@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-aa3d/
+test-results/
+playwright-report/
+blob-report/
+.vite/
+.vercel/
+.env
+.env.*
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+scripts/_tmp/
